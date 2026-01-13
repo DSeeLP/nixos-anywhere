@@ -219,6 +219,7 @@ parseArgs() {
   local substituteOnDestination=y
   local printBuildLogs=n
   local buildOnRemote=n
+  local customFlakeAttr=n
   while [[ $# -gt 0 ]]; do
     case "$1" in
     -f | --flake)
@@ -405,6 +406,9 @@ parseArgs() {
     --vm-test)
       vmTest=y
       ;;
+    --custom-flake-attr)
+      customFlakeAttr=y
+      ;;
     *)
       if [[ -z ${sshConnection} ]]; then
         sshConnection="$1"
@@ -459,7 +463,7 @@ parseArgs() {
     fi
 
     # Support .#foo shorthand
-    if [[ $flakeAttr != nixosConfigurations.* ]]; then
+    if [[ $flakeAttr != nixosConfigurations.* ]] && [[ $customFlakeAttr == "n" ]]; then
       flakeAttr="nixosConfigurations.\"$flakeAttr\".config"
     fi
   fi
